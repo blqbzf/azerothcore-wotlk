@@ -141,6 +141,13 @@ foreach(APPLICATION_NAME ${APPLICATIONS_BUILD_LIST})
         readline
         gperftools)
 
+    # 显式链接lualib以解决mod-eluna链接问题
+    if(MOD_ALE_FOUND)
+      target_link_libraries(${APP_PROJECT_NAME}
+        PRIVATE
+          lualib)
+    endif()
+
     if (UNIX AND NOT NOJEM)
       set(${APP_PROJECT_NAME}_LINK_FLAGS "-pthread -lncurses ${${APP_PROJECT_NAME}_LINK_FLAGS}")
     endif()

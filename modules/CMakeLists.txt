@@ -53,7 +53,7 @@ endforeach()
 
 function(ConfigureALEModule moduleName)
   set(MOD_ALE_FOUND 1 PARENT_SCOPE)
-  GetPathToModuleSource(${SOURCE_MODULE} MODULE_SOURCE_PATH)
+  GetPathToModuleSource(${moduleName} MODULE_SOURCE_PATH)
   set(MOD_ALE_PATH ${MODULE_SOURCE_PATH} PARENT_SCOPE)
 
   # Define ALE compile options
